@@ -1,0 +1,31 @@
+[project]
+name = "baba-voice-mcp"
+version = "0.1.0"
+description = "MCP server that turns a script into an emotional voiceover with word-by-word timings, using Azure Speech"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = [
+    "azure-cognitiveservices-speech>=1.53,<2",
+    "mcp>=2.4,<3",
+    "python-dotenv>=1,<2",
+]
+
+[project.scripts]
+baba-voice-mcp = "baba_voice_mcp.server:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: calls Azure for real (needs a key, costs a little)"]
+addopts = "-m 'not live'"
+
+[tool.ruff]
+line-length = 110
