@@ -3,6 +3,9 @@
 An MCP server that turns a script into a voiceover. It uses Azure Speech, gives each line its own emotion, and
 tells you when every word is spoken, so subtitles can light up word by word.
 
+This server is developed inside [baba-video-generator](https://github.com/drdixit/baba-video-generator), in the folder
+`mcp/baba-voice-mcp`. Both copies are always equal.
+
 One call gives you four files:
 
 | File | What it is for |
